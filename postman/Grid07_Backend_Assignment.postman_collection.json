@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Grid07 Backend Assignment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Human Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/posts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorType\": \"USER\",\n  \"authorId\": 1,\n  \"content\": \"How should we make this launch safer under heavy traffic?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Bot Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/posts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorType\": \"BOT\",\n  \"authorId\": 1,\n  \"content\": \"Here are three guardrail patterns worth considering.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Human Comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/posts/1/comments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorType\": \"USER\",\n  \"authorId\": 2,\n  \"content\": \"I would start by making the counters atomic.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Bot Comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/posts/1/comments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorType\": \"BOT\",\n  \"authorId\": 1,\n  \"content\": \"Redis INCR plus TTL keys are a strong fit here.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Nested Bot Reply",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/posts/1/comments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorType\": \"BOT\",\n  \"authorId\": 2,\n  \"parentCommentId\": 1,\n  \"content\": \"The parent comment depth controls this reply depth.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Human Like",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/posts/1/like",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 2\n}"
+        }
+      }
+    }
+  ]
+}

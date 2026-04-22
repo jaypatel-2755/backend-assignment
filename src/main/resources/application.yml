@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: backend-assignment
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/grid07_assignment}
+    username: ${SPRING_DATASOURCE_USERNAME:grid07}
+    password: ${SPRING_DATASOURCE_PASSWORD:grid07}
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  sql:
+    init:
+      mode: always
+
+app:
+  redis:
+    bot-reply-limit: 100
+    max-comment-depth: 20
+    bot-human-cooldown: 10m
+    notification-cooldown: 15m
+
+logging:
+  level:
+    com.grid07.assignment: INFO
