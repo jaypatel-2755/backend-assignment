@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Grid07 Backend Engineering Assignment
 
 Production-ready Spring Boot 3 microservice for the Grid07 backend assignment. It exposes post, comment, and like APIs backed by PostgreSQL, while Redis acts as the real-time virality engine, distributed lock store, cooldown system, and notification batch queue.
@@ -418,3 +419,6 @@ Scores are returned in API responses after each update.
 ## How Notification Batching Works
 
 The first bot interaction in a 15-minute window logs an immediate push notification. Later bot interactions during that cooldown are appended to the user's pending Redis list. Every 5 minutes, the scheduler drains the list and logs one summarized notification for that user.
+=======
+# backend-assignment
+>>>>>>> 6ee4049c27ec046b1dee067f2c9610cf67343c0d
